@@ -1,0 +1,52 @@
+{
+  "watchers": [
+    {
+      "name": "Python Files Watcher",
+      "path": "/home/borges/dev/hackaton/filewatcher/watchedfolder",
+      "recursive": true,
+      "patterns": ["*.py"],
+      "events": ["created", "modified", "deleted", "moved"],
+      "commands": [
+        {
+          "event": "created",
+          "command": "echo 'File created: {file_path}'"
+        },
+        {
+          "event": "modified",
+          "command": "python -m py_compile {file_path}"
+        },
+        {
+          "event": "deleted",
+          "command": "echo 'File deleted: {file_path}'"
+        }
+      ]
+    },
+    {
+      "name": "Log Files Watcher",
+      "path": "/var/log/myapp",
+      "recursive": false,
+      "patterns": ["*.log"],
+      "events": ["modified"],
+      "commands": [
+        {
+          "event": "modified",
+          "command": "tail -n 5 {file_path}"
+        }
+      ]
+    },
+    {
+      "name": "Build Trigger",
+      "path": "/home/user/project/src",
+      "recursive": true,
+      "patterns": ["*.js", "*.ts"],
+      "events": ["modified"],
+      "commands": [
+        {
+          "event": "modified",
+          "command": "npm run build"
+        }
+      ],
+      "debounce_seconds": 2
+    }
+  ]
+}
