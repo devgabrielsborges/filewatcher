@@ -1,0 +1,18 @@
+{
+  "watchers": [
+    {
+      "name": "Media File Processor",
+      "path": "/home/borges/dev/hackaton/filewatcher/watchedfolder",
+      "recursive": false,
+      "patterns": ["*.mxf", "*.mp4", "*.mov", "*.avi"],
+      "events": ["created"],
+      "commands": [
+        {
+          "event": "created",
+          "command": "sleep 2 && echo '- Processing {file_name}...' && OUTPUT=$(curl -s -F 'file=@{file_path}' http://localhost:8000/upload | grep -o '\"output_file\":\"[^\"]*\"' | cut -d'\"' -f4) && echo '- Upload complete. Output: '$OUTPUT && mkdir -p {dir_path}/output && curl -s -o {dir_path}/output/$OUTPUT http://localhost:8000/download/$OUTPUT && echo '- Downloaded to {dir_path}/output/'$OUTPUT"
+        }
+      ],
+      "debounce_seconds": 3
+    }
+  ]
+}
